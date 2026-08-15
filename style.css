@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #ffe7c9, #e6d7ff);
+  color: #3b2b3b;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* pastel gradient background with faded flowers */
+
+.bg-flowers {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 182, 193, 0.25) 0, transparent 60%),
+    radial-gradient(circle at 80% 30%, rgba(255, 192, 203, 0.2) 0, transparent 55%),
+    radial-gradient(circle at 30% 80%, rgba(255, 218, 185, 0.22) 0, transparent 60%),
+    radial-gradient(circle at 70% 85%, rgba(221, 160, 221, 0.2) 0, transparent 55%);
+  opacity: 0.6;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* envelope */
+
+.envelope {
+  position: relative;
+  z-index: 2;
+  width: 180px;
+  height: 120px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffb6c1, #ff8fb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 18px 40px rgba(255, 105, 180, 0.4);
+}
+
+/* hero card */
+
+.hero-card {
+  position: relative;
+  z-index: 2;
+  margin-top: 24px;
+  max-width: 520px;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(255, 182, 193, 0.35);
+  text-align: center;
+}
+
+/* big sections */
+
+.section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* pastel transparent cards with flowers */
+
+.card {
+  position: relative;
+  max-width: 640px;
+  padding: 28px 26px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(255, 182, 193, 0.35);
+}
+
+/* flowers around card */
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7) 0, transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(255, 182, 193, 0.7) 0, transparent 60%);
+  opacity: 0.5;
+  filter: blur(4px);
+}
+
+.card::before {
+  top: -40px;
+  left: -30px;
+}
+
+.card::after {
+  bottom: -40px;
+  right: -30px;
+}
+
+/* bouquet particles */
+
+.bouquet-flower {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #ffb6c1 0, #ff8fb3 60%, transparent 100%);
+  opacity: 0.95;
+  pointer-events: none;
+  animation: bouquetFly 3.5s ease-out forwards;
+}
+
+@keyframes bouquetFly {
+  0% {
+    transform: scale(0.4) translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1) translateY(-40px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(0.8) translateY(40px);
+    opacity: 0;
+  }
+}
+
